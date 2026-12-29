@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAFSA ছাগল 🐐</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#263c38 0%,#101b1b 48%,#050909 100%);color:#fff;font-family:system-ui,sans-serif;display:grid;place-items:center}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#ffffff88 1px,transparent 1px);background-size:46px 46px;opacity:.22}
+.heading{position:fixed;top:7%;width:100%;text-align:center;padding:0 16px;z-index:2}.heading h1{margin:0;font-size:clamp(23px,5vw,42px);letter-spacing:2px;text-shadow:0 3px 20px #000}.heading p{color:#d2ded6;margin:9px 0}
+#gift{position:relative;z-index:5;border:0;background:transparent;font-size:clamp(100px,25vw,155px);cursor:pointer;filter:drop-shadow(0 15px 18px #0009);animation:bob 1.5s ease-in-out infinite;transition:transform .2s}#gift:active{transform:scale(.9)}@keyframes bob{50%{translate:0 -13px;rotate:3deg}}
+#hint{position:fixed;bottom:12%;z-index:5;color:#ffe28a;font-weight:800;font-size:clamp(17px,4vw,25px);text-align:center;text-shadow:0 2px 12px #000}
+#tag{position:fixed;top:28%;z-index:4;text-align:center;font-size:clamp(30px,8vw,68px);font-weight:1000;letter-spacing:2px;color:#ffd76a;text-shadow:0 4px 0 #8a4b16,0 0 28px #ffb52d;opacity:0;transform:scale(.5);transition:all .7s ease;pointer-events:none}#tag.show{opacity:1;transform:scale(1)}
+.goat{position:fixed;width:clamp(65px,13vw,125px);height:auto;object-fit:contain;z-index:3;pointer-events:none;filter:drop-shadow(0 5px 8px #0009);animation:drift var(--duration) ease-in-out var(--delay) infinite alternate;will-change:transform}
+@keyframes drift{0%{transform:translate3d(-15px,10px,0) rotate(-9deg)}25%{transform:translate3d(32px,-42px,0) rotate(8deg)}50%{transform:translate3d(-28px,-75px,0) rotate(-5deg)}75%{transform:translate3d(48px,25px,0) rotate(10deg)}100%{transform:translate3d(-35px,-25px,0) rotate(-8deg)}}
+#sound{position:fixed;right:15px;bottom:15px;z-index:8;border:1px solid #ffffff55;background:#182723;color:white;padding:10px 14px;border-radius:30px;cursor:pointer}
+.confetti{position:fixed;z-index:6;pointer-events:none;font-size:25px;animation:pop 1.5s ease-out forwards}@keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(500deg);opacity:0}}
+</style></head>
+<body><div class="stars"></div>
+<header class="heading"><h1>🎁 একটা স্পেশাল গিফট!</h1><p>সাবধানে খুলো... ভিতরে ভয়ংকর সারপ্রাইজ 😂</p></header>
+<div id="tag">HAFSA ছাগল 🐐</div>
+<button id="gift" aria-label="গিফট বক্স খোলো">🎁</button>
+<div id="hint">বক্সে ট্যাপ করো 🤣</div>
+<button id="sound">🔊 Sound ON</button>
+<script>
+const gift=document.getElementById('gift'), tag=document.getElementById('tag'), hint=document.getElementById('hint'), soundBtn=document.getElementById('sound');
+let audioOn=true, audioCtx=null, opened=false, total=0;
+function bleat(){if(!audioOn)return;try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const t=audioCtx.currentTime;const osc=audioCtx.createOscillator(), gain=audioCtx.createGain(), filter=audioCtx.createBiquadFilter();osc.type='sawtooth';filter.type='lowpass';filter.frequency.value=1500;osc.frequency.setValueAtTime(520+Math.random()*220,t);osc.frequency.exponentialRampToValueAtTime(170,t+.22);osc.frequency.exponentialRampToValueAtTime(430,t+.48);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.13,t+.035);gain.gain.exponentialRampToValueAtTime(.0001,t+.52);osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);osc.start(t);osc.stop(t+.53)}catch(e){}}
+soundBtn.onclick=()=>{audioOn=!audioOn;soundBtn.textContent=audioOn?'🔊 Sound ON':'🔇 Sound OFF';if(audioOn)bleat()};
+function confetti(){for(let i=0;i<24;i++){const e=document.createElement('span');e.className='confetti';e.textContent=['😂','🐐','✨','🎉'][i%4];e.style.left='50%';e.style.top='48%';e.style.setProperty('--x',(Math.random()*560-280)+'px');e.style.setProperty('--y',(Math.random()*500-250)+'px');document.body.append(e);setTimeout(()=>e.remove(),1600)}}
+function addGoat(){const g=document.createElement('img');g.className='goat';g.src='goat.webp';g.alt='ছাগল';g.style.left=(Math.random()*88+2)+'vw';g.style.top=(Math.random()*78+10)+'vh';g.style.setProperty('--duration',(5+Math.random()*8)+'s');g.style.setProperty('--delay',(-Math.random()*8)+'s');g.style.width=(65+Math.random()*65)+'px';document.body.append(g);total++;if(total%3===0)bleat()}
+gift.addEventListener('click',()=>{if(opened)return;opened=true;gift.textContent='🎊';tag.classList.add('show');hint.textContent='ম্যা-এ-এ-এ! পালাও! 🤣🐐';confetti();let n=0;const timer=setInterval(()=>{addGoat();n++;if(n>=35){clearInterval(timer);opened=false;gift.textContent='🎁';}},85);bleat()});
+</script></body></html>
